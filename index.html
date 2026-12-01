@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orvian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/files.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+  </head>
+  <body class="auth-mode">
+    <a class="skip-link" href="#view">Skip to content</a>
+
+    <div class="auth-root" id="authRoot"></div>
+
+    <div class="app">
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar-head">
+          <div class="brand">
+            <span class="brand-mark">O</span>
+            <span class="brand-name">Orvian</span>
+          </div>
+          <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebarNav">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+        </div>
+        <div class="account-switcher" data-account-switcher hidden></div>
+        <nav class="nav" id="sidebarNav" data-nav aria-label="Main"></nav>
+        <div class="sidebar-footer">
+          <button class="btn btn-ghost sidebar-signout" type="button" data-sign-out>Sign out</button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-menu-btn" id="moreBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </button>
+            <span class="brand-mark brand-mark-sm">O</span>
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <span class="crumb-root">Orvian</span>
+              <span class="crumb-sep">/</span>
+              <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </nav>
+            <span class="topbar-account" data-topbar-account hidden></span>
+          </div>
+          <div class="topbar-right">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input type="search" placeholder="Search (coming soon)" aria-label="Global search (not available yet)" disabled />
+            </label>
+            <button class="icon-btn mobile-hide" type="button" disabled aria-label="Quick create (coming soon)" title="Quick create (coming soon)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="icon-btn mobile-hide" type="button" disabled aria-label="Notifications (coming soon)" title="Notifications (coming soon)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
+            </button>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+            <div class="profile-wrap">
+              <button class="avatar" id="avatarBtn" type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">A</button>
+              <div class="profile-menu" id="profileMenu" hidden>
+                <div data-menu-head></div>
+                <div class="profile-section" data-menu-accounts></div>
+                <div class="profile-section">
+                  <a class="profile-item" href="#/profile">View profile</a>
+                  <a class="profile-item" href="#/profile-edit">Edit profile</a>
+                  <a class="profile-item" href="#/accounts">Manage accounts</a>
+                  <a class="profile-item" href="#/settings">Settings</a>
+                  <button class="profile-item profile-signout" type="button" data-menu-signout>Sign out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content" id="view" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="All sections">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <span class="brand-name">All sections</span>
+          <button class="icon-btn" id="drawerClose" type="button" aria-label="Close menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="account-switcher" data-account-switcher hidden></div>
+        <nav class="nav drawer-nav" data-nav-drawer aria-label="All sections"></nav>
+        <button class="btn btn-ghost drawer-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile">
+      <div class="mobile-links" data-nav-mobile></div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="js/core/supabase.js"></script>
+    <script src="js/data/demo-data.js"></script>
+    <script src="js/core/richtext.js"></script>
+    <script src="js/data/repository.js"></script>
+    <script src="js/components/icons.js"></script>
+    <script src="js/components/ui.js"></script>
+    <script src="js/core/theme.js"></script>
+    <script src="js/core/layout.js"></script>
+    <script src="js/views/placeholder.js"></script>
+    <script src="js/views/dashboard.js"></script>
+    <script src="js/views/notes.js"></script>
+    <script src="js/views/tasks.js"></script>
+    <script src="js/views/goals.js"></script>
+    <script src="js/views/calendar.js"></script>
+    <script src="js/views/journal.js"></script>
+    <script src="js/views/vault.js"></script>
+<script src="js/views/habits.js"></script>
+    <script src="js/views/files.js"></script>
+    <script src="js/views/profile.js"></script>
+    <script src="js/views/settings.js"></script>
+    <script src="js/views/onboarding.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/views/auth.js"></script>
+    <script src="js/core/accounts.js"></script>
+    <script src="js/core/profile-menu.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
